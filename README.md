@@ -34,7 +34,7 @@ All of this is in `content.js`:
 
 Each photo is `{ src, w, h, alt: { bs, en, de } }`.
 
-- **Client's own photos:** export them as JPG or WebP at about 1600–2000px on the long side, put them in `assets/img/`, and use `src: 'assets/img/terrace.jpg'`. Set `w`/`h` to the real pixel size (this prevents layout shift).
+- **Client's own photos:** export them as JPG or WebP at about 1600–2000px on the long side, put them in `assets/img/`, and use `src: 'assets/img/terrace.jpg'`. Set `w`/`h` to the real pixel size (this prevents layout shift). For the hero, also add a smaller copy for phones: `variants: { 960: 'assets/img/hero-960.webp' }`.
 - **Unsplash / Pexels URLs:** use the bare URL without `?…`. The site adds responsive sizes and AVIF/WebP automatically.
 - Write a real `alt` text for each photo, in all three languages.
 

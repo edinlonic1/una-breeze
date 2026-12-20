@@ -57,7 +57,7 @@ window.SITE = {
 
   images: {
     hero: {
-      src: 'assets/img/una-waterfalls.webp', w: 1920, h: 1280,
+      src: 'assets/img/una-waterfalls.webp', w: 1920, h: 1280, variants: { 960: 'assets/img/una-waterfalls-960.webp' },
       alt: { bs: 'Slapovi rijeke Une okruženi zelenom šumom', en: 'Waterfalls of the Una river surrounded by green forest', de: 'Wasserfälle der Una inmitten von grünem Wald' },
     },
     map: {

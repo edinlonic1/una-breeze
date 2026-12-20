@@ -4,7 +4,9 @@
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
   const slots = (name) => $$(`[data-slot="${name}"]`);
-  const fillSlot = (name, html) => slots(name).forEach((el) => { el.innerHTML = html; });
+  // Skipping unchanged HTML keeps the server-rendered hero nodes intact (a rewrite would restart LCP).
+  const setHTML = (el, html) => { if (el.innerHTML !== html) el.innerHTML = html; };
+  const fillSlot = (name, html) => slots(name).forEach((el) => setHTML(el, html));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
   const SECTIONS = ['story', 'experience', 'menu', 'gallery', 'reviews', 'location'];
@@ -20,7 +22,7 @@
   const locale = () => S.locales[lang];
   const price = (n) => `${new Intl.NumberFormat(locale(), { minimumFractionDigits: n % 1 ? 2 : 0 }).format(n)} KM`;
 
-  /* Images: CDN URLs get responsive variants; local files are used as-is. */
+  /* Images: CDN URLs get responsive variants; local files use their optional `variants` ({ width: path }). */
   const imgUrl = (src, w) => {
     if (src.includes('images.pexels.com')) return `${src}?auto=compress&cs=tinysrgb&w=${w}`;
     if (src.includes('images.unsplash.com')) return `${src}?auto=format&fit=crop&q=70&w=${w}`;
@@ -28,7 +30,10 @@
   };
   const img = (image, { sizes = '100vw', eager = false, widths = [480, 800, 1200, 1800] } = {}) => {
     const cdn = imgUrl(image.src, 1) !== image.src;
-    const srcset = cdn ? ` srcset="${widths.map((w) => `${imgUrl(image.src, w)} ${w}w`).join(', ')}" sizes="${sizes}"` : '';
+    const candidates = cdn
+      ? widths.map((w) => `${imgUrl(image.src, w)} ${w}w`)
+      : image.variants && [...Object.entries(image.variants).map(([w, src]) => `${src} ${w}w`), `${image.src} ${image.w}w`];
+    const srcset = candidates ? ` srcset="${esc(candidates.join(', '))}" sizes="${sizes}"` : '';
     return `<img src="${esc(imgUrl(image.src, 1200))}"${srcset} width="${image.w}" height="${image.h}" alt="${esc(L(image.alt))}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
   };
 
@@ -216,7 +221,7 @@
     document.title = t('meta.title');
     $('meta[name="description"]').content = t('meta.description');
 
-    $$('[data-i18n]').forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
+    $$('[data-i18n]').forEach((el) => { setHTML(el, t(el.dataset.i18n)); });
     $$('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(',').forEach((pair) => {
       const [attr, key] = pair.split(':');
       el.setAttribute(attr, t(key));
