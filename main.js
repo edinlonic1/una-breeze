@@ -187,11 +187,14 @@
     el.textContent = JSON.stringify(data);
   };
 
+  const mapSrc = () => `https://maps.google.com/maps?q=${S.geo.lat},${S.geo.lng}&z=15&hl=${lang}&output=embed`;
+
   /* Static wiring that does not depend on language */
   const renderOnce = () => {
     for (const [k, v] of Object.entries(S.colors)) root.style.setProperty(`--${k}`, v);
     fillSlot('name', esc(S.name));
     fillSlot('hero-image', img(S.images.hero, { eager: true, widths: [640, 960, 1280, 1920, 2560] }));
+    fillSlot('map-image', img(S.images.map, { sizes: '(min-width: 1024px) 60vw, 100vw' }));
     const tel = `tel:${S.contact.phone.replace(/[^+\d]/g, '')}`;
     slots('tel').forEach((a) => { a.href = tel; });
     slots('tel-text').forEach((a) => { a.href = tel; a.textContent = S.contact.phone; });
@@ -238,8 +241,7 @@
     fillSlot('social', S.social.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}<span class="sr-only"> ${t('newTab')}</span></a></li>`).join(''));
     fillSlot('copyright', `© ${new Date().getFullYear()} ${esc(S.name)}. ${t('footer.rights')}`);
 
-    const mapSrc = `https://maps.google.com/maps?q=${S.geo.lat},${S.geo.lng}&z=15&hl=${lang}&output=embed`;
-    slots('map').forEach((f) => { if (f.src !== mapSrc) f.src = mapSrc; });
+    $$('.map iframe').forEach((f) => { if (f.src !== mapSrc()) f.src = mapSrc(); f.title = t('location.map'); });
 
     $('#f-date').lang = locale();
     timeSlots();
@@ -362,6 +364,13 @@
   box.addEventListener('touchend', (e) => {
     const dx = e.changedTouches[0].clientX - touchX;
     if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  });
+
+  /* Google Maps loads only on request: no third-party cookies until the visitor asks for the map */
+  $('.map__load').addEventListener('click', (e) => {
+    const map = e.currentTarget.parentElement;
+    map.innerHTML = `<iframe src="${mapSrc()}" title="${esc(t('location.map'))}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
+    map.firstElementChild.focus();
   });
 
   /* Reservation → WhatsApp */

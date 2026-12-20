@@ -60,6 +60,10 @@ window.SITE = {
       src: 'https://images.pexels.com/photos/35451847/pexels-photo-35451847.jpeg', w: 1200, h: 800,
       alt: { bs: 'Slapovi rijeke Une okruženi zelenom šumom', en: 'Waterfalls of the Una river surrounded by green forest', de: 'Wasserfälle der Una inmitten von grünem Wald' },
     },
+    map: {
+      src: 'https://images.pexels.com/photos/40102379/pexels-photo-40102379.jpeg', w: 1200, h: 800,
+      alt: { bs: 'Rijeka Una između zelenih obala', en: 'The Una river between green banks', de: 'Die Una zwischen grünen Ufern' },
+    },
     story: [
       {
         src: 'https://images.pexels.com/photos/32866385/pexels-photo-32866385.jpeg', w: 1200, h: 1600,
@@ -313,7 +317,7 @@ window.SITE = {
       'contact.whatsapp': 'WhatsApp', 'contact.viber': 'Viber', 'contact.call': 'Pozovite nas',
       'location.eyebrow': 'Lokacija', 'location.title': 'Na obali Une, <em>pet minuta od centra</em>',
       'location.address': 'Adresa', 'location.hours': 'Radno vrijeme', 'location.parking': 'Parking', 'location.contact': 'Kontakt',
-      'location.directions': 'Upute za dolazak', 'location.map': 'Mapa s lokacijom restorana',
+      'location.directions': 'Upute za dolazak', 'location.showMap': 'Prikaži mapu', 'location.mapNote': 'Učitava se s Google Mapsa', 'location.map': 'Mapa s lokacijom restorana',
       'days.all': 'Svaki dan', 'today': 'danas',
       'footer.contact': 'Kontakt', 'footer.follow': 'Pratite nas', 'footer.language': 'Jezik', 'footer.rights': 'Sva prava zadržana.', 'footer.credit': 'Web stranica:',
       'bar.call': 'Pozovi', 'bar.menu': 'Meni', 'bar.reserve': 'Rezerviši', 'bar.label': 'Brze akcije',
@@ -355,7 +359,7 @@ window.SITE = {
       'contact.whatsapp': 'WhatsApp', 'contact.viber': 'Viber', 'contact.call': 'Call now',
       'location.eyebrow': 'Location', 'location.title': 'On the banks of the Una, <em>five minutes from the centre</em>',
       'location.address': 'Address', 'location.hours': 'Opening hours', 'location.parking': 'Parking', 'location.contact': 'Contact',
-      'location.directions': 'Get directions', 'location.map': 'Map showing the restaurant location',
+      'location.directions': 'Get directions', 'location.showMap': 'Show map', 'location.mapNote': 'Loads from Google Maps', 'location.map': 'Map showing the restaurant location',
       'days.all': 'Every day', 'today': 'today',
       'footer.contact': 'Contact', 'footer.follow': 'Follow us', 'footer.language': 'Language', 'footer.rights': 'All rights reserved.', 'footer.credit': 'Website by',
       'bar.call': 'Call', 'bar.menu': 'Menu', 'bar.reserve': 'Reserve', 'bar.label': 'Quick actions',
@@ -397,7 +401,7 @@ window.SITE = {
       'contact.whatsapp': 'WhatsApp', 'contact.viber': 'Viber', 'contact.call': 'Jetzt anrufen',
       'location.eyebrow': 'Anfahrt', 'location.title': 'Am Ufer der Una, <em>fünf Minuten vom Zentrum</em>',
       'location.address': 'Adresse', 'location.hours': 'Öffnungszeiten', 'location.parking': 'Parken', 'location.contact': 'Kontakt',
-      'location.directions': 'Route planen', 'location.map': 'Karte mit dem Standort des Restaurants',
+      'location.directions': 'Route planen', 'location.showMap': 'Karte anzeigen', 'location.mapNote': 'Wird von Google Maps geladen', 'location.map': 'Karte mit dem Standort des Restaurants',
       'days.all': 'Täglich', 'today': 'heute',
       'footer.contact': 'Kontakt', 'footer.follow': 'Folgen Sie uns', 'footer.language': 'Sprache', 'footer.rights': 'Alle Rechte vorbehalten.', 'footer.credit': 'Website von',
       'bar.call': 'Anrufen', 'bar.menu': 'Karte', 'bar.reserve': 'Reservieren', 'bar.label': 'Schnellaktionen',

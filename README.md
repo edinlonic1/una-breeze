@@ -46,6 +46,12 @@ Headings use Instrument Serif and body text uses Manrope (Google Fonts). To chan
 
 WhatsApp, Viber and Facebook previews do not run JavaScript. So the `<title>`, `description` and `og:*` tags at the top of `index.html` must be edited by hand for each client. Everything else, including the schema.org JSON-LD, is generated from `content.js`.
 
+The hero text (name, tagline, buttons) is also written directly into `index.html`, so the first screen paints before any JavaScript runs (good for speed scores). `content.js` overwrites it straight away, so the page is correct even if you skip this. Updating it avoids a brief flash of the old name.
+
+## Privacy
+
+The site sets no cookies and has no trackers. Google Maps loads only when the visitor taps "Show map", and the language choice is stored in `localStorage`. No cookie banner is needed.
+
 ## Deploying
 
 The site is plain static files. Upload the folder anywhere:

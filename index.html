@@ -64,14 +64,14 @@
       <div class="container hero__content">
         <div class="hero__grid">
           <div>
-            <p class="eyebrow eyebrow--light anim" style="--i:0" data-i18n="hero.eyebrow"></p>
-            <h1 class="hero__title anim" style="--i:1" id="hero-title" data-slot="hero-title"></h1>
+            <p class="eyebrow eyebrow--light anim" style="--i:0" data-i18n="hero.eyebrow">Restoran · Bihać · Rijeka Una</p>
+            <h1 class="hero__title anim" style="--i:1" id="hero-title" data-slot="hero-title">Una <em>Breeze</em></h1>
           </div>
           <div class="hero__side">
-            <p class="hero__tagline anim" style="--i:2" data-i18n="hero.tagline"></p>
+            <p class="hero__tagline anim" style="--i:2" data-i18n="hero.tagline">Pastrmka sa žara, domaći kajmak i šum Une ispod vašeg stola.</p>
             <div class="hero__ctas anim" style="--i:3">
-              <a class="btn btn--primary" href="#reserve" data-i18n="hero.reserve"></a>
-              <a class="btn btn--ghost" href="#menu" data-i18n="hero.menu"></a>
+              <a class="btn btn--primary" href="#reserve" data-i18n="hero.reserve">Rezerviši sto</a>
+              <a class="btn btn--ghost" href="#menu" data-i18n="hero.menu">Pogledaj meni</a>
             </div>
           </div>
         </div>
@@ -197,7 +197,11 @@
         <h2 class="h2 reveal" id="location-title" data-i18n="location.title"></h2>
         <div class="location__layout">
           <div class="map reveal">
-            <iframe data-slot="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-attr="title:location.map"></iframe>
+            <div class="map__facade" data-slot="map-image"></div>
+            <button class="map__load" type="button">
+              <span class="map__pill"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg><span data-i18n="location.showMap"></span></span>
+              <small data-i18n="location.mapNote"></small>
+            </button>
           </div>
           <dl class="info reveal">
             <div>

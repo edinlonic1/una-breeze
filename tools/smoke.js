@@ -73,6 +73,11 @@ async function scrollThrough(page) {
     check((await page.textContent('#tab-breakfast')) === 'Frühstück', `${name}: DE restored after reload`);
     await page.evaluate(() => { localStorage.clear(); });
 
+    // Map loads only on request
+    check(!(await page.$('.map iframe')), `${name}: Google Maps not loaded before click`);
+    await page.click('.map__load');
+    check(await page.evaluate(() => document.activeElement.tagName === 'IFRAME' && document.activeElement.src.includes('hl=de')), `${name}: map loads on click in current language`);
+
     // Reservation → WhatsApp
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.evaluate(() => { window.open = (u) => { window.__opened = u; }; });
