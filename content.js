@@ -1,0 +1,407 @@
+/* Everything a restaurant owner would change lives in this file. */
+window.SITE = {
+  name: 'Una Breeze',
+  owner: 'Hadžić',
+  url: 'https://unabreeze.ba',
+  timezone: 'Europe/Sarajevo',
+  defaultLanguage: 'bs',
+  languages: { bs: 'BS', en: 'EN', de: 'DE' },
+  // Number/date formats. Chrome ships no Bosnian data; sr-Latn-BA formats identically ("nedjelja, 27. decembar").
+  locales: { bs: 'sr-Latn-BA', en: 'en-GB', de: 'de-DE' },
+
+  colors: {
+    forest: '#0f2a24',
+    emerald: '#0d6e5f',
+    water: '#6fcbbc',
+    sand: '#dcc7a1',
+    stone: '#ebe4d6',
+    paper: '#f6f3ed',
+    ink: '#14211d',
+    muted: '#56625d',
+  },
+
+  contact: {
+    phone: '+387 61 000 000',
+    whatsapp: '38761000000',
+    viber: '+38761000000',
+    email: 'rezervacije@unabreeze.ba',
+  },
+
+  address: {
+    street: 'Obala Une bb',
+    city: 'Bihać',
+    postalCode: '77000',
+    countryCode: 'BA',
+    country: { bs: 'Bosna i Hercegovina', en: 'Bosnia and Herzegovina', de: 'Bosnien und Herzegowina' },
+  },
+  geo: { lat: 44.8131, lng: 15.8702 },
+  parking: {
+    bs: 'Besplatan parking za goste odmah uz restoran, uključujući mjesta za autobuse.',
+    en: 'Free guest parking right next to the restaurant, including space for coaches.',
+    de: 'Kostenlose Gästeparkplätze direkt am Restaurant, auch für Reisebusse.',
+  },
+
+  // Days: Mo Tu We Th Fr Sa Su. Add more rows for different weekend hours.
+  hours: [{ days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '08:00', closes: '23:00' }],
+
+  priceRange: '10–50 KM',
+  cuisine: ['Bosnian', 'Balkan', 'Grill', 'Fish', 'Pizza', 'Halal'],
+
+  social: [
+    { label: 'Instagram', url: 'https://www.instagram.com/' },
+    { label: 'Facebook', url: 'https://www.facebook.com/' },
+    { label: 'Tripadvisor', url: 'https://www.tripadvisor.com/' },
+  ],
+
+  credit: { name: 'Ime Prezime', url: 'https://example.com' },
+
+  images: {
+    hero: {
+      src: 'https://images.pexels.com/photos/35451847/pexels-photo-35451847.jpeg', w: 1200, h: 800,
+      alt: { bs: 'Slapovi rijeke Une okruženi zelenom šumom', en: 'Waterfalls of the Una river surrounded by green forest', de: 'Wasserfälle der Una inmitten von grünem Wald' },
+    },
+    story: [
+      {
+        src: 'https://images.pexels.com/photos/32866385/pexels-photo-32866385.jpeg', w: 1200, h: 1600,
+        alt: { bs: 'Stari drveni mlinovi na bistroj rijeci', en: 'Old wooden watermills on a clear river', de: 'Alte hölzerne Wassermühlen an einem klaren Fluss' },
+      },
+      {
+        src: 'https://images.unsplash.com/photo-1530062845289-9109b2c9c868', w: 1200, h: 799,
+        alt: { bs: 'Prijatelji dijele domaća jela za dugim stolom na otvorenom', en: 'Friends sharing homemade dishes at a long outdoor table', de: 'Freunde teilen hausgemachte Gerichte an einer langen Tafel im Freien' },
+      },
+    ],
+  },
+
+  stats: [
+    { value: '1987', label: { bs: 'godina osnivanja', en: 'family-run since', de: 'Familienbetrieb seit' } },
+    { value: '120', label: { bs: 'mjesta na terasi', en: 'seats on the terrace', de: 'Plätze auf der Terrasse' } },
+    { value: '3', label: { bs: 'čamca za ručak na rijeci', en: 'boats for dining on the river', de: 'Boote für Essen auf dem Fluss' } },
+  ],
+
+  highlights: [
+    {
+      title: { bs: 'Terasa nad vodom', en: 'A terrace above the water', de: 'Terrasse über dem Wasser' },
+      text: {
+        bs: 'Drvena terasa izgrađena iznad same rijeke. Hladovina, svjež zrak i šum Une, i u najtoplijem ljetnom danu.',
+        en: 'A wooden deck built right over the river. Shade, fresh air and the sound of the Una, even on the hottest summer day.',
+        de: 'Ein Holzdeck direkt über dem Fluss. Schatten, frische Luft und das Rauschen der Una, selbst an den heißesten Sommertagen.',
+      },
+      image: {
+        src: 'https://images.unsplash.com/photo-1559339352-11d035aa65de', w: 1200, h: 900,
+        alt: { bs: 'Natkrivena terasa restorana iznad vode', en: 'Covered restaurant terrace above the water', de: 'Überdachte Restaurantterrasse über dem Wasser' },
+      },
+    },
+    {
+      title: { bs: 'Ručak na čamcu', en: 'Dining on a boat', de: 'Essen im Boot' },
+      text: {
+        bs: 'Tradicionalni unski čamci, postavljeni za dvoje ili za cijelu porodicu. Ručak koji se pamti, doslovno na rijeci.',
+        en: 'Traditional Una boats, set for two or for the whole family. A meal you will remember, quite literally on the river.',
+        de: 'Traditionelle Una-Boote, gedeckt für zwei oder die ganze Familie. Ein unvergessliches Essen, buchstäblich auf dem Fluss.',
+      },
+      image: {
+        src: 'https://images.pexels.com/photos/18631041/pexels-photo-18631041.jpeg', w: 1200, h: 1600,
+        alt: { bs: 'Drveni čamac na tirkiznoj rijeci Uni', en: 'Wooden boat on the turquoise Una river', de: 'Holzboot auf der türkisfarbenen Una' },
+      },
+    },
+    {
+      title: { bs: 'Svježa pastrmka', en: 'Fresh river trout', de: 'Frische Forelle' },
+      text: {
+        bs: 'Iz čiste, hladne vode pravo na žar. Samo so, maslinovo ulje, limun i blitva, kao što je oduvijek bilo.',
+        en: 'From cold, clear water straight onto the grill. Just salt, olive oil, lemon and chard, the way it has always been done.',
+        de: 'Aus kaltem, klarem Wasser direkt auf den Grill. Nur Salz, Olivenöl, Zitrone und Mangold, wie schon immer.',
+      },
+      image: {
+        src: 'https://images.unsplash.com/photo-1510130387422-82bed34b37e9', w: 1200, h: 1600,
+        alt: { bs: 'Dvije svježe pastrmke na tanjiru', en: 'Two fresh trout on a plate', de: 'Zwei frische Forellen auf einem Teller' },
+      },
+    },
+    {
+      title: { bs: 'Zalasci sunca', en: 'Sunset evenings', de: 'Abende im Abendrot' },
+      text: {
+        bs: 'Kad sunce zađe iza krošnji, pale se svjetla na terasi, a rijeka postaje zlatna. Najljepši sto rezervišite na vrijeme.',
+        en: 'When the sun sinks behind the trees, the terrace lights come on and the river turns gold. Book the best table early.',
+        de: 'Wenn die Sonne hinter den Bäumen versinkt, gehen auf der Terrasse die Lichter an und der Fluss wird golden. Reservieren Sie früh.',
+      },
+      image: {
+        src: 'https://images.unsplash.com/photo-1495616811223-4d98c6e9c869', w: 1200, h: 675,
+        alt: { bs: 'Zalazak sunca nad mirnom vodom i drvenim mostićem', en: 'Sunset over calm water and a wooden jetty', de: 'Sonnenuntergang über ruhigem Wasser und einem Holzsteg' },
+      },
+    },
+  ],
+
+  // Prices in KM. tag: 'signature' | 'veg' (labels are in i18n below).
+  menu: [
+    {
+      id: 'breakfast',
+      label: { bs: 'Doručak', en: 'Breakfast', de: 'Frühstück' },
+      image: {
+        src: 'https://images.unsplash.com/photo-1525351484163-7529414344d8', w: 1200, h: 1200,
+        alt: { bs: 'Tost s jajetom i avokadom', en: 'Toast with egg and avocado', de: 'Toast mit Ei und Avocado' },
+      },
+      items: [
+        { price: 14, tag: 'signature', name: { bs: 'Bosanski doručak', en: 'Bosnian breakfast', de: 'Bosnisches Frühstück' }, desc: { bs: 'Sir, kajmak, goveđe suho meso, jaja, ajvar i domaći hljeb iz krušne peći.', en: 'Cheese, kajmak, cured beef, eggs, ajvar and bread from our wood oven.', de: 'Käse, Kajmak, luftgetrocknetes Rindfleisch, Eier, Ajvar und Brot aus dem Holzofen.' } },
+        { price: 9, name: { bs: 'Uštipci s kajmakom', en: 'Uštipci with kajmak', de: 'Uštipci mit Kajmak' }, desc: { bs: 'Topli domaći uštipci, mladi kajmak i med s planine Plješevice.', en: 'Warm fried dough puffs, fresh kajmak and honey from Plješevica mountain.', de: 'Warme Teigkrapfen, frischer Kajmak und Honig vom Berg Plješevica.' } },
+        { price: 7, name: { bs: 'Pita iz tepsije', en: 'Homemade pita', de: 'Hausgemachte Pita' }, desc: { bs: 'Burek, sirnica ili krompiruša, uz jogurt.', en: 'Meat, cheese or potato filo pie, served with yoghurt.', de: 'Fleisch-, Käse- oder Kartoffel-Pita, mit Joghurt serviert.' } },
+        { price: 8, tag: 'veg', name: { bs: 'Omlet s povrćem', en: 'Garden omelette', de: 'Gemüseomelett' }, desc: { bs: 'Tri jaja, paprika, mladi luk, sir i sezonsko povrće.', en: 'Three eggs, peppers, spring onion, cheese and seasonal vegetables.', de: 'Drei Eier, Paprika, Frühlingszwiebeln, Käse und Saisongemüse.' } },
+      ],
+    },
+    {
+      id: 'grill',
+      label: { bs: 'Roštilj', en: 'Grill', de: 'Grill' },
+      image: {
+        src: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143', w: 1200, h: 1600,
+        alt: { bs: 'Ražnjići s roštilja s pomfritom i paradajzom', en: 'Grilled skewers with fries and tomato', de: 'Gegrillte Spieße mit Pommes und Tomaten' },
+      },
+      items: [
+        { price: 12, tag: 'signature', name: { bs: 'Ćevapi', en: 'Ćevapi', de: 'Ćevapi' }, desc: { bs: 'Deset komada u somunu, s lukom i kajmakom.', en: 'Ten pieces in somun flatbread with onion and kajmak.', de: 'Zehn Stück im Somun-Fladenbrot mit Zwiebeln und Kajmak.' } },
+        { price: 14, name: { bs: 'Pljeskavica s kajmakom', en: 'Pljeskavica with kajmak', de: 'Pljeskavica mit Kajmak' }, desc: { bs: 'Junetina sa žara punjena mladim kajmakom.', en: 'Chargrilled beef patty filled with fresh kajmak.', de: 'Gegrilltes Rindfleisch-Patty, gefüllt mit frischem Kajmak.' } },
+        { price: 28, name: { bs: 'Janjetina s ražnja', en: 'Spit-roasted lamb', de: 'Lamm vom Spieß' }, desc: { bs: '300 g, uz pečeni krompir i salatu od kupusa.', en: '300 g, with roast potatoes and cabbage salad.', de: '300 g, mit Ofenkartoffeln und Krautsalat.' } },
+        { price: 48, name: { bs: 'Miješano meso za dvoje', en: 'Mixed grill for two', de: 'Grillplatte für zwei' }, desc: { bs: 'Ćevapi, pljeskavica, piletina, sudžuk i teleći ražnjići, uz priloge.', en: 'Ćevapi, pljeskavica, chicken, sudžuk sausage and veal skewers, with sides.', de: 'Ćevapi, Pljeskavica, Hähnchen, Sudžuk-Wurst und Kalbsspieße mit Beilagen.' } },
+        { price: 16, name: { bs: 'Piletina na žaru', en: 'Grilled chicken', de: 'Gegrilltes Hähnchen' }, desc: { bs: 'Marinirani file, grilovano povrće i umak od jogurta.', en: 'Marinated fillet, grilled vegetables and yoghurt sauce.', de: 'Mariniertes Filet, Grillgemüse und Joghurtsauce.' } },
+      ],
+    },
+    {
+      id: 'fish',
+      label: { bs: 'Riba', en: 'Fish', de: 'Fisch' },
+      image: {
+        src: 'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369', w: 1200, h: 800,
+        alt: { bs: 'File ribe na žaru s prilogom', en: 'Grilled fish fillet with a side dish', de: 'Gegrilltes Fischfilet mit Beilage' },
+      },
+      items: [
+        { price: 22, tag: 'signature', name: { bs: 'Pastrmka sa žara', en: 'Chargrilled trout', de: 'Forelle vom Grill' }, desc: { bs: 'Cijela riječna pastrmka, blitva s krompirom i bijeli luk.', en: 'Whole river trout with Swiss chard, potatoes and garlic.', de: 'Ganze Flussforelle mit Mangold, Kartoffeln und Knoblauch.' } },
+        { price: 22, name: { bs: 'Pastrmka u kukuruznom brašnu', en: 'Cornmeal-crusted trout', de: 'Forelle im Maismehlmantel' }, desc: { bs: 'Hrskava, pržena na tavi, s domaćom tartar salatom.', en: 'Pan-fried until crisp, with homemade tartar sauce.', de: 'Knusprig in der Pfanne gebraten, mit hausgemachter Remoulade.' } },
+        { price: 24, name: { bs: 'Fileti pastrmke na blitvi', en: 'Trout fillets on chard', de: 'Forellenfilets auf Mangold' }, desc: { bs: 'Bez kostiju, s maslacem od limuna i bademima.', en: 'Boneless, with lemon butter and toasted almonds.', de: 'Grätenfrei, mit Zitronenbutter und gerösteten Mandeln.' } },
+        { price: 15, name: { bs: 'Dimljena pastrmka', en: 'Smoked trout', de: 'Geräucherte Forelle' }, desc: { bs: 'Hladno predjelo s kremom od hrena i tostiranim hljebom.', en: 'Cold starter with horseradish cream and toasted bread.', de: 'Kalte Vorspeise mit Meerrettichcreme und geröstetem Brot.' } },
+        { price: 9, name: { bs: 'Riblja čorba', en: 'River fish soup', de: 'Fischsuppe' }, desc: { bs: 'Gusta čorba od riječne ribe, po receptu naše nane.', en: 'Hearty river fish soup, made to our grandmother’s recipe.', de: 'Kräftige Flussfischsuppe nach dem Rezept unserer Großmutter.' } },
+      ],
+    },
+    {
+      id: 'pizza',
+      label: { bs: 'Pizza', en: 'Pizza', de: 'Pizza' },
+      image: {
+        src: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002', w: 1200, h: 801,
+        alt: { bs: 'Pizza margherita iz krušne peći', en: 'Margherita pizza from the wood-fired oven', de: 'Pizza Margherita aus dem Holzofen' },
+      },
+      items: [
+        { price: 12, tag: 'veg', name: { bs: 'Margherita', en: 'Margherita', de: 'Margherita' }, desc: { bs: 'Paradajz, mozzarella, bosiljak, maslinovo ulje.', en: 'Tomato, mozzarella, basil, olive oil.', de: 'Tomate, Mozzarella, Basilikum, Olivenöl.' } },
+        { price: 16, tag: 'signature', name: { bs: 'Una Breeze', en: 'Una Breeze', de: 'Una Breeze' }, desc: { bs: 'Sudžuk, kajmak, pečena paprika i mladi luk.', en: 'Sudžuk sausage, kajmak, roasted peppers and spring onion.', de: 'Sudžuk-Wurst, Kajmak, geröstete Paprika und Frühlingszwiebeln.' } },
+        { price: 17, name: { bs: 'Goveđi pršut i rukola', en: 'Beef prosciutto and rocket', de: 'Rinderschinken und Rucola' }, desc: { bs: 'Mozzarella, goveđi pršut, rukola i parmezan.', en: 'Mozzarella, cured beef, rocket and parmesan.', de: 'Mozzarella, Rinderschinken, Rucola und Parmesan.' } },
+        { price: 14, tag: 'veg', name: { bs: 'Vegetariana', en: 'Vegetariana', de: 'Vegetariana' }, desc: { bs: 'Grilovane tikvice, patlidžan, paprika i šampinjoni.', en: 'Grilled courgette, aubergine, peppers and mushrooms.', de: 'Gegrillte Zucchini, Aubergine, Paprika und Champignons.' } },
+      ],
+    },
+    {
+      id: 'desserts',
+      label: { bs: 'Deserti', en: 'Desserts', de: 'Desserts' },
+      image: {
+        src: 'https://images.unsplash.com/photo-1598110750624-207050c4f28c', w: 1200, h: 800,
+        alt: { bs: 'Pladanj domaće baklave s pistacijama', en: 'A tray of homemade pistachio baklava', de: 'Ein Blech hausgemachte Pistazien-Baklava' },
+      },
+      items: [
+        { price: 6, tag: 'signature', name: { bs: 'Baklava', en: 'Baklava', de: 'Baklava' }, desc: { bs: 'Domaća, s orasima, prelivena agdom.', en: 'Homemade, with walnuts and light syrup.', de: 'Hausgemacht, mit Walnüssen und leichtem Sirup.' } },
+        { price: 6, name: { bs: 'Tufahija', en: 'Tufahija', de: 'Tufahija' }, desc: { bs: 'Kuhana jabuka punjena orasima, sa šlagom.', en: 'Poached apple filled with walnuts, topped with cream.', de: 'Pochierter Apfel mit Walnussfüllung und Sahne.' } },
+        { price: 7, name: { bs: 'Palačinke s orasima i medom', en: 'Crêpes with walnuts and honey', de: 'Palatschinken mit Walnüssen und Honig' }, desc: { bs: 'Tanke palačinke, med s Plješevice i mljeveni orasi.', en: 'Thin crêpes, mountain honey and ground walnuts.', de: 'Dünne Palatschinken, Bergblütenhonig und gemahlene Walnüsse.' } },
+        { price: 2, name: { bs: 'Sladoled, kugla', en: 'Ice cream, per scoop', de: 'Eis, pro Kugel' }, desc: { bs: 'Pitajte za današnje okuse.', en: 'Ask for today’s flavours.', de: 'Fragen Sie nach den Sorten des Tages.' } },
+      ],
+    },
+    {
+      id: 'drinks',
+      label: { bs: 'Pića', en: 'Drinks', de: 'Getränke' },
+      image: {
+        src: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93', w: 1200, h: 1800,
+        alt: { bs: 'Kafa s mliječnom pjenom na stolu', en: 'Coffee with milk foam on a table', de: 'Kaffee mit Milchschaum auf einem Tisch' },
+      },
+      items: [
+        { price: 3, tag: 'signature', name: { bs: 'Bosanska kahva', en: 'Bosnian coffee', de: 'Bosnischer Kaffee' }, desc: { bs: 'U džezvi, s rahat-lokumom.', en: 'Served in a džezva with Turkish delight.', de: 'In der Džezva serviert, mit Lokum.' } },
+        { price: 3.5, name: { bs: 'Espresso, kapućino', en: 'Espresso, cappuccino', de: 'Espresso, Cappuccino' }, desc: { bs: 'Pržionica iz Bihaća.', en: 'Beans from a Bihać roastery.', de: 'Bohnen aus einer Rösterei in Bihać.' } },
+        { price: 5, name: { bs: 'Domaća limunada', en: 'Homemade lemonade', de: 'Hausgemachte Limonade' }, desc: { bs: 'S mentom ili sokom od zove.', en: 'With mint or elderflower.', de: 'Mit Minze oder Holunderblüte.' } },
+        { price: 4, name: { bs: 'Prirodni sokovi', en: 'Fresh juices', de: 'Frische Säfte' }, desc: { bs: 'Jabuka, narandža ili sezonsko voće.', en: 'Apple, orange or seasonal fruit.', de: 'Apfel, Orange oder Saisonfrüchte.' } },
+        { price: 4, name: { bs: 'Mineralna voda 0,75 l', en: 'Mineral water 0.75 l', de: 'Mineralwasser 0,75 l' }, desc: { bs: 'Gazirana ili negazirana.', en: 'Sparkling or still.', de: 'Mit oder ohne Kohlensäure.' } },
+      ],
+    },
+  ],
+
+  gallery: [
+    { src: 'https://images.pexels.com/photos/40102379/pexels-photo-40102379.jpeg', w: 1200, h: 800, alt: { bs: 'Rafting na rijeci Uni između zelenih obala', en: 'Rafting on the Una river between green banks', de: 'Rafting auf der Una zwischen grünen Ufern' } },
+    { src: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1', w: 1200, h: 800, alt: { bs: 'Gosti zajedno ručaju na otvorenom', en: 'Guests dining together outdoors', de: 'Gäste beim gemeinsamen Essen im Freien' } },
+    { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836', w: 1200, h: 800, alt: { bs: 'Stol pun domaćih jela odozgo', en: 'A table full of homemade dishes, seen from above', de: 'Ein Tisch voller hausgemachter Gerichte von oben' } },
+    { src: 'https://images.unsplash.com/photo-1600891964092-4316c288032e', w: 1200, h: 800, alt: { bs: 'Biftek sa žara i pečeni krompir', en: 'Grilled steak with roast potatoes', de: 'Gegrilltes Steak mit Bratkartoffeln' } },
+    { src: 'https://images.pexels.com/photos/33203364/pexels-photo-33203364.jpeg', w: 1200, h: 801, alt: { bs: 'Kaskade bistre rijeke u šumi', en: 'Clear river cascades in the forest', de: 'Klare Flusskaskaden im Wald' } },
+    { src: 'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae', w: 1200, h: 1600, alt: { bs: 'Postavljeni stolovi među zelenim biljkama', en: 'Set tables among green plants', de: 'Gedeckte Tische zwischen grünen Pflanzen' } },
+    { src: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1', w: 1200, h: 1800, alt: { bs: 'Miješano meso s roštilja s prilozima', en: 'Mixed grill platter with sides', de: 'Gemischte Grillplatte mit Beilagen' } },
+    { src: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17', w: 1200, h: 900, alt: { bs: 'Prijatelji dijele jela za stolom', en: 'Friends sharing plates at the table', de: 'Freunde teilen sich Gerichte am Tisch' } },
+    { src: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb', w: 1200, h: 2134, alt: { bs: 'Čokoladni desert u visokoj čaši', en: 'Chocolate dessert in a tall glass', de: 'Schokoladendessert im hohen Glas' } },
+    { src: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9', w: 1200, h: 800, alt: { bs: 'Slap koji se ulijeva u mirno jezero', en: 'A waterfall pouring into a calm pool', de: 'Ein Wasserfall, der in ein ruhiges Becken fällt' } },
+    { src: 'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab', w: 1200, h: 1200, alt: { bs: 'Svježa salata s paradajzom, krastavcem i sirom', en: 'Fresh salad with tomato, cucumber and cheese', de: 'Frischer Salat mit Tomaten, Gurke und Käse' } },
+    { src: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd', w: 1200, h: 1800, alt: { bs: 'Šoljica tople kafe na drvenom stolu', en: 'A cup of hot coffee on a wooden table', de: 'Eine Tasse heißer Kaffee auf einem Holztisch' } },
+    { src: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf', w: 1200, h: 800, alt: { bs: 'Nazdravljanje uz toplo večernje svjetlo', en: 'A toast in warm evening light', de: 'Anstoßen im warmen Abendlicht' } },
+    { src: 'https://images.pexels.com/photos/31847854/pexels-photo-31847854.jpeg', w: 1200, h: 1800, alt: { bs: 'Slap okružen bujnim zelenilom', en: 'A waterfall surrounded by lush greenery', de: 'Ein Wasserfall inmitten üppigen Grüns' } },
+  ],
+
+  rating: { score: 4.9, count: 380, source: 'Google' },
+
+  // PLACEHOLDER reviews for the demo. Replace with the client's real reviews before going live.
+  reviews: [
+    {
+      name: 'Amila K.', from: { bs: 'Sarajevo', en: 'Sarajevo', de: 'Sarajevo' }, rating: 5,
+      text: {
+        bs: 'Ručali smo na čamcu, a pastrmka je bila najbolja koju smo ikad jeli. Osoblje izuzetno ljubazno. Sigurno se vraćamo.',
+        en: 'We had lunch on a boat and the trout was the best we have ever eaten. Incredibly warm staff. We will be back.',
+        de: 'Wir haben im Boot gegessen, und die Forelle war die beste, die wir je hatten. Unglaublich herzliches Personal. Wir kommen wieder.',
+      },
+    },
+    {
+      name: 'Thomas W.', from: { bs: 'Graz, Austrija', en: 'Graz, Austria', de: 'Graz, Österreich' }, rating: 5,
+      text: {
+        bs: 'Terasa iznad rijeke je čarobna u zalazak sunca. Odlična hrana, poštene cijene i najljubazniji domaćini.',
+        en: 'The terrace above the river is magical at sunset. Great food, fair prices and the kindest hosts.',
+        de: 'Die Terrasse über dem Fluss ist bei Sonnenuntergang magisch. Tolles Essen, faire Preise und die herzlichsten Gastgeber.',
+      },
+    },
+    {
+      name: 'Emir i Lejla', from: { bs: 'München, Njemačka', en: 'Munich, Germany', de: 'München' }, rating: 5,
+      text: {
+        bs: 'Svako ljeto kad dođemo kući, prvi ručak je ovdje. Janjetina i kajmak, okus djetinjstva.',
+        en: 'Every summer when we come home, our first lunch is here. The lamb and kajmak taste like childhood.',
+        de: 'Jeden Sommer, wenn wir nach Hause kommen, essen wir zuerst hier. Lamm und Kajmak schmecken nach Kindheit.',
+      },
+    },
+    {
+      name: 'Sarah M.', from: { bs: 'London, UK', en: 'London, UK', de: 'London, Großbritannien' }, rating: 5,
+      text: {
+        bs: 'Svratili smo nakon obilaska slapova. Najbolji ćevapi na cijelom putovanju, a djeca su obožavala čamce.',
+        en: 'We stopped by after visiting the waterfalls. The best ćevapi of our whole trip, and the kids loved the boats.',
+        de: 'Wir kamen nach dem Besuch der Wasserfälle vorbei. Die besten Ćevapi der ganzen Reise, und die Kinder liebten die Boote.',
+      },
+    },
+  ],
+
+  // {name}, {owner}, {city} and {time} are filled in automatically. <em> marks the italic accent in headings.
+  i18n: {
+    bs: {
+      'meta.title': 'Restoran {name} · Bihać, na obali Une',
+      'meta.description': 'Tradicionalna bosanska kuhinja, pastrmka sa žara i terasa nad rijekom Unom u Bihaću. Otvoreno svaki dan 08–23. Rezervišite sto putem WhatsAppa.',
+      'skip': 'Preskoči na sadržaj',
+      'nav.story': 'Priča', 'nav.experience': 'Doživljaj', 'nav.menu': 'Meni', 'nav.gallery': 'Galerija', 'nav.reviews': 'Utisci', 'nav.location': 'Lokacija',
+      'nav.reserve': 'Rezerviši sto', 'nav.open': 'Otvori navigaciju', 'nav.close': 'Zatvori navigaciju', 'nav.main': 'Glavna navigacija', 'nav.language': 'Jezik',
+      'hero.eyebrow': 'Restoran · Bihać · Rijeka Una',
+      'hero.tagline': 'Pastrmka sa žara, domaći kajmak i šum Une ispod vašeg stola.',
+      'hero.reserve': 'Rezerviši sto', 'hero.menu': 'Pogledaj meni', 'hero.scroll': 'Skrolaj',
+      'status.open': 'Otvoreno · do {time}', 'status.closed': 'Zatvoreno · otvaramo u {time}',
+      'story.eyebrow': 'Naša priča',
+      'story.title': 'Tri generacije za istim stolom, <em>uz istu rijeku.</em>',
+      'story.p1': 'Sve je počelo s djedovim čamcem i ražnjem na obali. Gosti su dolazili zbog pastrmke, a ostajali zbog mira: zelene vode koja nikad ne staje i razgovora koji se otegnu do kasno u noć.',
+      'story.p2': 'I danas kuhamo kao tada. Polahko, s namirnicama iz Unsko-sanskog kraja, za porodice, prijatelje i putnike koji tek otkrivaju Bihać.',
+      'story.signature': 'Porodica {owner}',
+      'experience.eyebrow': 'Doživljaj',
+      'experience.title': 'Ovdje se ne žuri. <em>Ovdje se uživa.</em>',
+      'experience.lead': 'Četiri razloga zbog kojih se gosti vraćaju, iz Bihaća, Beča i cijelog svijeta.',
+      'menu.eyebrow': 'Meni', 'menu.title': 'Domaće, sezonsko, <em>sa žara.</em>', 'menu.tabs': 'Kategorije menija',
+      'menu.note': 'Sve meso je halal. Cijene su u konvertibilnim markama (KM) i uključuju PDV.',
+      'tag.signature': 'Preporuka kuće', 'tag.veg': 'Vegetarijansko',
+      'gallery.eyebrow': 'Galerija', 'gallery.title': 'Trenuci <em>s Une</em>', 'gallery.count': '{count} fotografija', 'gallery.open': 'Uvećaj fotografiju',
+      'lightbox.label': 'Galerija fotografija', 'lightbox.close': 'Zatvori', 'lightbox.prev': 'Prethodna fotografija', 'lightbox.next': 'Sljedeća fotografija',
+      'reviews.eyebrow': 'Utisci gostiju', 'reviews.title': 'Riječi naših <em>gostiju</em>',
+      'reviews.summary': 'Prosječna ocjena iz {count}+ recenzija na {source}', 'reviews.stars': '{score} od 5',
+      'reserve.eyebrow': 'Rezervacije', 'reserve.title': 'Sačuvajte <em>sto uz rijeku</em>',
+      'reserve.lead': 'Popunite formular i poruka će se otvoriti u WhatsAppu. Samo pritisnite pošalji, a mi potvrđujemo u najkraćem roku.',
+      'reserve.direct': 'Ili nas kontaktirajte direktno',
+      'form.title': 'Rezervacija', 'form.name': 'Ime i prezime', 'form.phone': 'Broj telefona', 'form.date': 'Datum', 'form.time': 'Vrijeme', 'form.guests': 'Broj osoba',
+      'form.note': 'Napomena (nije obavezno)', 'form.notePlaceholder': 'Npr. sto na čamcu, rođendan, dječija stolica…',
+      'form.submit': 'Pošalji putem WhatsAppa', 'form.hint': 'Bez registracije i bez naknade.',
+      'form.message': 'Dobar dan! Želim rezervisati sto u restoranu {name}.\n\nIme: {guest}\nTelefon: {phone}\nDatum: {date}\nVrijeme: {time}\nBroj osoba: {guests}',
+      'form.messageNote': 'Napomena: {note}',
+      'contact.whatsapp': 'WhatsApp', 'contact.viber': 'Viber', 'contact.call': 'Pozovite nas',
+      'location.eyebrow': 'Lokacija', 'location.title': 'Na obali Une, <em>pet minuta od centra</em>',
+      'location.address': 'Adresa', 'location.hours': 'Radno vrijeme', 'location.parking': 'Parking', 'location.contact': 'Kontakt',
+      'location.directions': 'Upute za dolazak', 'location.map': 'Mapa s lokacijom restorana',
+      'days.all': 'Svaki dan', 'today': 'danas',
+      'footer.contact': 'Kontakt', 'footer.follow': 'Pratite nas', 'footer.language': 'Jezik', 'footer.rights': 'Sva prava zadržana.', 'footer.credit': 'Web stranica:',
+      'bar.call': 'Pozovi', 'bar.menu': 'Meni', 'bar.reserve': 'Rezerviši', 'bar.label': 'Brze akcije',
+      'newTab': '(otvara se u novom prozoru)',
+    },
+    en: {
+      'meta.title': '{name} Restaurant · Bihać, on the Una river',
+      'meta.description': 'Traditional Bosnian food, chargrilled trout and a terrace above the Una river in Bihać. Open daily 08–23. Book your table on WhatsApp.',
+      'skip': 'Skip to content',
+      'nav.story': 'Story', 'nav.experience': 'Experience', 'nav.menu': 'Menu', 'nav.gallery': 'Gallery', 'nav.reviews': 'Reviews', 'nav.location': 'Location',
+      'nav.reserve': 'Book a table', 'nav.open': 'Open navigation', 'nav.close': 'Close navigation', 'nav.main': 'Main navigation', 'nav.language': 'Language',
+      'hero.eyebrow': 'Restaurant · Bihać · The Una river',
+      'hero.tagline': 'Chargrilled trout, homemade kajmak and the sound of the Una right beneath your table.',
+      'hero.reserve': 'Reserve a table', 'hero.menu': 'View menu', 'hero.scroll': 'Scroll',
+      'status.open': 'Open now · until {time}', 'status.closed': 'Closed · opens at {time}',
+      'story.eyebrow': 'Our story',
+      'story.title': 'Three generations at one table, <em>by the same river.</em>',
+      'story.p1': 'It all began with grandfather’s boat and a spit on the riverbank. Guests came for the trout and stayed for the calm: green water that never stands still and conversations that stretch late into the night.',
+      'story.p2': 'We still cook the way we did then. Slowly, with produce from the Una-Sana region, for families, friends and travellers discovering Bihać for the first time.',
+      'story.signature': 'The {owner} family',
+      'experience.eyebrow': 'The experience',
+      'experience.title': 'Nobody rushes here. <em>Everybody lingers.</em>',
+      'experience.lead': 'Four reasons guests keep coming back, from Bihać, Vienna and far beyond.',
+      'menu.eyebrow': 'Menu', 'menu.title': 'Homemade, seasonal, <em>off the grill.</em>', 'menu.tabs': 'Menu categories',
+      'menu.note': 'All meat is halal. Prices are in convertible marks (KM) and include VAT.',
+      'tag.signature': 'House favourite', 'tag.veg': 'Vegetarian',
+      'gallery.eyebrow': 'Gallery', 'gallery.title': 'Moments <em>on the Una</em>', 'gallery.count': '{count} photos', 'gallery.open': 'Enlarge photo',
+      'lightbox.label': 'Photo gallery', 'lightbox.close': 'Close', 'lightbox.prev': 'Previous photo', 'lightbox.next': 'Next photo',
+      'reviews.eyebrow': 'Guest reviews', 'reviews.title': 'In our guests’ <em>words</em>',
+      'reviews.summary': 'Average rating from {count}+ reviews on {source}', 'reviews.stars': '{score} out of 5',
+      'reserve.eyebrow': 'Reservations', 'reserve.title': 'Save a <em>table by the river</em>',
+      'reserve.lead': 'Fill in the form and your message opens in WhatsApp. Just press send and we will confirm shortly.',
+      'reserve.direct': 'Or reach us directly',
+      'form.title': 'Reservation', 'form.name': 'Full name', 'form.phone': 'Phone number', 'form.date': 'Date', 'form.time': 'Time', 'form.guests': 'Guests',
+      'form.note': 'Note (optional)', 'form.notePlaceholder': 'E.g. a table on a boat, a birthday, a high chair…',
+      'form.submit': 'Send via WhatsApp', 'form.hint': 'No sign-up, no booking fee.',
+      'form.message': 'Hello! I would like to book a table at {name}.\n\nName: {guest}\nPhone: {phone}\nDate: {date}\nTime: {time}\nGuests: {guests}',
+      'form.messageNote': 'Note: {note}',
+      'contact.whatsapp': 'WhatsApp', 'contact.viber': 'Viber', 'contact.call': 'Call now',
+      'location.eyebrow': 'Location', 'location.title': 'On the banks of the Una, <em>five minutes from the centre</em>',
+      'location.address': 'Address', 'location.hours': 'Opening hours', 'location.parking': 'Parking', 'location.contact': 'Contact',
+      'location.directions': 'Get directions', 'location.map': 'Map showing the restaurant location',
+      'days.all': 'Every day', 'today': 'today',
+      'footer.contact': 'Contact', 'footer.follow': 'Follow us', 'footer.language': 'Language', 'footer.rights': 'All rights reserved.', 'footer.credit': 'Website by',
+      'bar.call': 'Call', 'bar.menu': 'Menu', 'bar.reserve': 'Reserve', 'bar.label': 'Quick actions',
+      'newTab': '(opens in a new tab)',
+    },
+    de: {
+      'meta.title': 'Restaurant {name} · Bihać, am Ufer der Una',
+      'meta.description': 'Traditionelle bosnische Küche, Forelle vom Grill und eine Terrasse über der Una in Bihać. Täglich 08–23 Uhr geöffnet. Tisch per WhatsApp reservieren.',
+      'skip': 'Zum Inhalt springen',
+      'nav.story': 'Geschichte', 'nav.experience': 'Erlebnis', 'nav.menu': 'Speisekarte', 'nav.gallery': 'Galerie', 'nav.reviews': 'Bewertungen', 'nav.location': 'Anfahrt',
+      'nav.reserve': 'Tisch reservieren', 'nav.open': 'Navigation öffnen', 'nav.close': 'Navigation schließen', 'nav.main': 'Hauptnavigation', 'nav.language': 'Sprache',
+      'hero.eyebrow': 'Restaurant · Bihać · Am Fluss Una',
+      'hero.tagline': 'Forelle vom Grill, hausgemachter Kajmak und das Rauschen der Una direkt unter Ihrem Tisch.',
+      'hero.reserve': 'Tisch reservieren', 'hero.menu': 'Speisekarte', 'hero.scroll': 'Scrollen',
+      'status.open': 'Geöffnet · bis {time} Uhr', 'status.closed': 'Geschlossen · öffnet um {time} Uhr',
+      'story.eyebrow': 'Unsere Geschichte',
+      'story.title': 'Drei Generationen an einem Tisch, <em>am selben Fluss.</em>',
+      'story.p1': 'Alles begann mit Großvaters Boot und einem Spieß am Ufer. Die Gäste kamen wegen der Forelle und blieben wegen der Ruhe: grünes Wasser, das nie stillsteht, und Gespräche bis spät in die Nacht.',
+      'story.p2': 'Wir kochen noch immer wie damals. In Ruhe, mit Zutaten aus der Region Una-Sana, für Familien, Freunde und Reisende, die Bihać gerade erst entdecken.',
+      'story.signature': 'Familie {owner}',
+      'experience.eyebrow': 'Das Erlebnis',
+      'experience.title': 'Hier hat niemand Eile. <em>Hier wird genossen.</em>',
+      'experience.lead': 'Vier Gründe, warum Gäste wiederkommen, aus Bihać, Wien und der ganzen Welt.',
+      'menu.eyebrow': 'Speisekarte', 'menu.title': 'Hausgemacht, saisonal, <em>vom Grill.</em>', 'menu.tabs': 'Kategorien der Speisekarte',
+      'menu.note': 'Alles Fleisch ist halal. Preise in Konvertiblen Mark (KM), inklusive MwSt.',
+      'tag.signature': 'Empfehlung des Hauses', 'tag.veg': 'Vegetarisch',
+      'gallery.eyebrow': 'Galerie', 'gallery.title': 'Momente <em>an der Una</em>', 'gallery.count': '{count} Fotos', 'gallery.open': 'Foto vergrößern',
+      'lightbox.label': 'Fotogalerie', 'lightbox.close': 'Schließen', 'lightbox.prev': 'Vorheriges Foto', 'lightbox.next': 'Nächstes Foto',
+      'reviews.eyebrow': 'Gästestimmen', 'reviews.title': 'Was unsere <em>Gäste</em> sagen',
+      'reviews.summary': 'Durchschnitt aus über {count} Bewertungen auf {source}', 'reviews.stars': '{score} von 5',
+      'reserve.eyebrow': 'Reservierung', 'reserve.title': 'Ihr <em>Tisch am Fluss</em>',
+      'reserve.lead': 'Formular ausfüllen, und Ihre Nachricht öffnet sich in WhatsApp. Nur noch auf Senden tippen, wir bestätigen umgehend.',
+      'reserve.direct': 'Oder direkt kontaktieren',
+      'form.title': 'Reservierung', 'form.name': 'Vor- und Nachname', 'form.phone': 'Telefonnummer', 'form.date': 'Datum', 'form.time': 'Uhrzeit', 'form.guests': 'Personen',
+      'form.note': 'Anmerkung (optional)', 'form.notePlaceholder': 'z. B. Tisch im Boot, Geburtstag, Kinderstuhl …',
+      'form.submit': 'Per WhatsApp senden', 'form.hint': 'Ohne Anmeldung, ohne Gebühr.',
+      'form.message': 'Guten Tag! Ich möchte einen Tisch im Restaurant {name} reservieren.\n\nName: {guest}\nTelefon: {phone}\nDatum: {date}\nUhrzeit: {time}\nPersonen: {guests}',
+      'form.messageNote': 'Anmerkung: {note}',
+      'contact.whatsapp': 'WhatsApp', 'contact.viber': 'Viber', 'contact.call': 'Jetzt anrufen',
+      'location.eyebrow': 'Anfahrt', 'location.title': 'Am Ufer der Una, <em>fünf Minuten vom Zentrum</em>',
+      'location.address': 'Adresse', 'location.hours': 'Öffnungszeiten', 'location.parking': 'Parken', 'location.contact': 'Kontakt',
+      'location.directions': 'Route planen', 'location.map': 'Karte mit dem Standort des Restaurants',
+      'days.all': 'Täglich', 'today': 'heute',
+      'footer.contact': 'Kontakt', 'footer.follow': 'Folgen Sie uns', 'footer.language': 'Sprache', 'footer.rights': 'Alle Rechte vorbehalten.', 'footer.credit': 'Website von',
+      'bar.call': 'Anrufen', 'bar.menu': 'Karte', 'bar.reserve': 'Reservieren', 'bar.label': 'Schnellaktionen',
+      'newTab': '(öffnet in neuem Tab)',
+    },
+  },
+};

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Restoran Una Breeze · Bihać, na obali Une</title>
+  <meta name="description" content="Tradicionalna bosanska kuhinja, pastrmka sa žara i terasa nad rijekom Unom u Bihaću. Otvoreno svaki dan 08–23. Rezervišite sto putem WhatsAppa.">
+  <meta name="theme-color" content="#0f2a24">
+  <!-- Link previews (WhatsApp, Facebook, Viber) do not run JavaScript, so these lines are edited by hand per client. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Restoran Una Breeze">
+  <meta property="og:title" content="Restoran Una Breeze · Bihać, na obali Une">
+  <meta property="og:description" content="Pastrmka sa žara, domaći kajmak i šum Une ispod vašeg stola. Rezervišite sto putem WhatsAppa.">
+  <meta property="og:image" content="https://images.pexels.com/photos/35451847/pexels-photo-35451847.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;h=630&amp;fit=crop">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="content.js"></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Preskoči na sadržaj</a>
+
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" data-slot="name">Una Breeze</a>
+      <nav data-i18n-attr="aria-label:nav.main">
+        <ul class="nav__links" data-slot="nav-links"></ul>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang" role="group" data-i18n-attr="aria-label:nav.language" data-slot="lang"></div>
+        <a class="btn btn--primary btn--sm nav__cta" href="#reserve" data-i18n="nav.reserve">Rezerviši sto</a>
+        <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" data-i18n-attr="aria-label:nav.open">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="drawer" id="drawer" data-i18n-attr="aria-label:nav.main">
+    <div class="drawer__top container">
+      <span class="brand" data-slot="name">Una Breeze</span>
+      <button class="drawer__close" type="button" data-i18n-attr="aria-label:nav.close"><span></span><span></span></button>
+    </div>
+    <ul class="drawer__links container" data-slot="nav-links"></ul>
+    <div class="drawer__foot container">
+      <a class="btn btn--primary" href="#reserve" data-i18n="nav.reserve">Rezerviši sto</a>
+      <div class="lang" role="group" data-i18n-attr="aria-label:nav.language" data-slot="lang"></div>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media" data-slot="hero-image"></div>
+      <div class="container hero__content">
+        <div class="hero__grid">
+          <div>
+            <p class="eyebrow eyebrow--light anim" style="--i:0" data-i18n="hero.eyebrow"></p>
+            <h1 class="hero__title anim" style="--i:1" id="hero-title" data-slot="hero-title"></h1>
+          </div>
+          <div class="hero__side">
+            <p class="hero__tagline anim" style="--i:2" data-i18n="hero.tagline"></p>
+            <div class="hero__ctas anim" style="--i:3">
+              <a class="btn btn--primary" href="#reserve" data-i18n="hero.reserve"></a>
+              <a class="btn btn--ghost" href="#menu" data-i18n="hero.menu"></a>
+            </div>
+          </div>
+        </div>
+        <div class="hero__meta anim" style="--i:4">
+          <p class="status" data-slot="status"></p>
+          <a class="scroll-cue" href="#story"><span data-i18n="hero.scroll"></span><i aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__media" data-slot="story-images"></div>
+        <div class="story__text">
+          <p class="eyebrow reveal" data-i18n="story.eyebrow"></p>
+          <h2 class="h2 reveal" id="story-title" data-i18n="story.title"></h2>
+          <p class="lead reveal" data-i18n="story.p1"></p>
+          <p class="body reveal" data-i18n="story.p2"></p>
+          <p class="signature reveal" data-i18n="story.signature"></p>
+          <dl class="stats reveal" data-slot="stats"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience on-dark" id="experience" aria-labelledby="experience-title">
+      <div class="container section__head">
+        <div>
+          <p class="eyebrow reveal" data-i18n="experience.eyebrow"></p>
+          <h2 class="h2 reveal" id="experience-title" data-i18n="experience.title"></h2>
+        </div>
+        <p class="lead reveal" data-i18n="experience.lead"></p>
+      </div>
+      <ul class="cards rail" data-slot="highlights"></ul>
+    </section>
+
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="container menu__layout">
+        <div class="menu__visual" data-slot="menu-visual" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow reveal" data-i18n="menu.eyebrow"></p>
+          <h2 class="h2 reveal" id="menu-title" data-i18n="menu.title"></h2>
+          <div class="tabs-wrap">
+            <div class="tabs" role="tablist" data-i18n-attr="aria-label:menu.tabs" data-slot="menu-tabs"></div>
+          </div>
+          <div data-slot="menu-panels"></div>
+          <p class="menu__note" data-i18n="menu.note"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="eyebrow reveal" data-i18n="gallery.eyebrow"></p>
+            <h2 class="h2 reveal" id="gallery-title" data-i18n="gallery.title"></h2>
+          </div>
+          <p class="gallery__count reveal" data-slot="gallery-count"></p>
+        </div>
+        <ul class="masonry" data-slot="gallery"></ul>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container reviews__layout">
+        <div class="reviews__summary">
+          <p class="eyebrow reveal" data-i18n="reviews.eyebrow"></p>
+          <h2 class="h2 reveal" id="reviews-title" data-i18n="reviews.title"></h2>
+          <div class="score reveal" data-slot="rating"></div>
+        </div>
+        <ul class="review-list rail" data-slot="reviews"></ul>
+      </div>
+    </section>
+
+    <section class="section reserve on-dark" id="reserve" aria-labelledby="reserve-title">
+      <div class="container reserve__layout">
+        <div class="reserve__intro">
+          <p class="eyebrow reveal" data-i18n="reserve.eyebrow"></p>
+          <h2 class="h2 reveal" id="reserve-title" data-i18n="reserve.title"></h2>
+          <p class="lead reveal" data-i18n="reserve.lead"></p>
+          <p class="reserve__direct reveal" data-i18n="reserve.direct"></p>
+          <div class="reserve__buttons reveal">
+            <a class="btn btn--outline" data-slot="whatsapp" target="_blank" rel="noopener"><span data-i18n="contact.whatsapp"></span><span class="sr-only" data-i18n="newTab"></span></a>
+            <a class="btn btn--outline" data-slot="viber"><span data-i18n="contact.viber"></span></a>
+            <a class="btn btn--outline" data-slot="tel"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg><span data-i18n="contact.call"></span></a>
+          </div>
+        </div>
+        <form class="form reveal" id="reserve-form" aria-labelledby="form-title">
+          <h3 class="form__title" id="form-title" data-i18n="form.title"></h3>
+          <div class="field field--full">
+            <label for="f-name" data-i18n="form.name"></label>
+            <input id="f-name" name="name" autocomplete="name" required maxlength="80">
+          </div>
+          <div class="field field--full">
+            <label for="f-phone" data-i18n="form.phone"></label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+\s\/\-\(\)]{6,20}" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="f-date" data-i18n="form.date"></label>
+            <input id="f-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="f-time" data-i18n="form.time"></label>
+            <select id="f-time" name="time" required></select>
+          </div>
+          <div class="field field--full">
+            <label for="f-guests" data-i18n="form.guests"></label>
+            <select id="f-guests" name="guests" required></select>
+          </div>
+          <div class="field field--full">
+            <label for="f-note" data-i18n="form.note"></label>
+            <textarea id="f-note" name="note" rows="3" maxlength="300" data-i18n-attr="placeholder:form.notePlaceholder"></textarea>
+          </div>
+          <button class="btn btn--dark field--full" type="submit"><span data-i18n="form.submit"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <p class="form__hint field--full" data-i18n="form.hint"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section location" id="location" aria-labelledby="location-title">
+      <div class="container">
+        <p class="eyebrow reveal" data-i18n="location.eyebrow"></p>
+        <h2 class="h2 reveal" id="location-title" data-i18n="location.title"></h2>
+        <div class="location__layout">
+          <div class="map reveal">
+            <iframe data-slot="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-i18n-attr="title:location.map"></iframe>
+          </div>
+          <dl class="info reveal">
+            <div>
+              <dt data-i18n="location.address"></dt>
+              <dd><address data-slot="address"></address><a class="link" data-slot="directions" target="_blank" rel="noopener"><span data-i18n="location.directions"></span><span class="sr-only" data-i18n="newTab"></span></a></dd>
+            </div>
+            <div>
+              <dt data-i18n="location.hours"></dt>
+              <dd><ul class="hours" data-slot="hours"></ul></dd>
+            </div>
+            <div>
+              <dt data-i18n="location.parking"></dt>
+              <dd data-slot="parking"></dd>
+            </div>
+            <div>
+              <dt data-i18n="location.contact"></dt>
+              <dd><a class="link" data-slot="tel-text"></a><br><a class="link" data-slot="email"></a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="container">
+      <p class="footer__mark" data-slot="name" aria-hidden="true">Una Breeze</p>
+      <div class="footer__grid">
+        <div>
+          <h2 class="footer__label" data-i18n="footer.contact"></h2>
+          <address data-slot="address"></address>
+          <p><a class="link" data-slot="tel-text"></a><br><a class="link" data-slot="email"></a></p>
+        </div>
+        <div>
+          <h2 class="footer__label" data-i18n="location.hours"></h2>
+          <ul class="hours" data-slot="hours"></ul>
+        </div>
+        <div>
+          <h2 class="footer__label" data-i18n="footer.follow"></h2>
+          <ul class="footer__social" data-slot="social"></ul>
+        </div>
+        <div>
+          <h2 class="footer__label" data-i18n="footer.language"></h2>
+          <div class="lang" role="group" data-i18n-attr="aria-label:footer.language" data-slot="lang"></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p data-slot="copyright"></p>
+        <p><span data-i18n="footer.credit"></span> <a class="link" data-slot="credit" target="_blank" rel="noopener"></a></p>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="actionbar" id="actionbar" data-i18n-attr="aria-label:bar.label">
+    <a data-slot="tel" ><span data-i18n="bar.call"></span></a>
+    <a href="#menu"><span data-i18n="bar.menu"></span></a>
+    <a class="actionbar__primary" href="#reserve"><span data-i18n="bar.reserve"></span></a>
+  </nav>
+
+  <dialog class="lightbox" id="lightbox" data-i18n-attr="aria-label:lightbox.label">
+    <div class="lightbox__bar">
+      <p class="lightbox__count" aria-live="polite"></p>
+      <button class="lightbox__btn" type="button" data-action="close" data-i18n-attr="aria-label:lightbox.close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <figure class="lightbox__figure">
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <div class="lightbox__nav">
+      <button class="lightbox__btn" type="button" data-action="prev" data-i18n-attr="aria-label:lightbox.prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <button class="lightbox__btn" type="button" data-action="next" data-i18n-attr="aria-label:lightbox.next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
