@@ -57,16 +57,16 @@ window.SITE = {
 
   images: {
     hero: {
-      src: 'https://images.pexels.com/photos/35451847/pexels-photo-35451847.jpeg', w: 1200, h: 800,
+      src: 'assets/img/una-waterfalls.webp', w: 1920, h: 1280,
       alt: { bs: 'Slapovi rijeke Une okruženi zelenom šumom', en: 'Waterfalls of the Una river surrounded by green forest', de: 'Wasserfälle der Una inmitten von grünem Wald' },
     },
     map: {
-      src: 'https://images.pexels.com/photos/40102379/pexels-photo-40102379.jpeg', w: 1200, h: 800,
+      src: 'assets/img/una-river.webp', w: 1400, h: 934,
       alt: { bs: 'Rijeka Una između zelenih obala', en: 'The Una river between green banks', de: 'Die Una zwischen grünen Ufern' },
     },
     story: [
       {
-        src: 'https://images.pexels.com/photos/32866385/pexels-photo-32866385.jpeg', w: 1200, h: 1600,
+        src: 'assets/img/watermills.webp', w: 1000, h: 1334,
         alt: { bs: 'Stari drveni mlinovi na bistroj rijeci', en: 'Old wooden watermills on a clear river', de: 'Alte hölzerne Wassermühlen an einem klaren Fluss' },
       },
       {
@@ -103,7 +103,7 @@ window.SITE = {
         de: 'Traditionelle Una-Boote, gedeckt für zwei oder die ganze Familie. Ein unvergessliches Essen, buchstäblich auf dem Fluss.',
       },
       image: {
-        src: 'https://images.pexels.com/photos/18631041/pexels-photo-18631041.jpeg', w: 1200, h: 1600,
+        src: 'assets/img/una-boat.webp', w: 1000, h: 1334,
         alt: { bs: 'Drveni čamac na tirkiznoj rijeci Uni', en: 'Wooden boat on the turquoise Una river', de: 'Holzboot auf der türkisfarbenen Una' },
       },
     },
@@ -225,11 +225,11 @@ window.SITE = {
   ],
 
   gallery: [
-    { src: 'https://images.pexels.com/photos/40102379/pexels-photo-40102379.jpeg', w: 1200, h: 800, alt: { bs: 'Rafting na rijeci Uni između zelenih obala', en: 'Rafting on the Una river between green banks', de: 'Rafting auf der Una zwischen grünen Ufern' } },
+    { src: 'assets/img/una-river.webp', w: 1400, h: 934, alt: { bs: 'Rafting na rijeci Uni između zelenih obala', en: 'Rafting on the Una river between green banks', de: 'Rafting auf der Una zwischen grünen Ufern' } },
     { src: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1', w: 1200, h: 800, alt: { bs: 'Gosti zajedno ručaju na otvorenom', en: 'Guests dining together outdoors', de: 'Gäste beim gemeinsamen Essen im Freien' } },
     { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836', w: 1200, h: 800, alt: { bs: 'Stol pun domaćih jela odozgo', en: 'A table full of homemade dishes, seen from above', de: 'Ein Tisch voller hausgemachter Gerichte von oben' } },
     { src: 'https://images.unsplash.com/photo-1600891964092-4316c288032e', w: 1200, h: 800, alt: { bs: 'Biftek sa žara i pečeni krompir', en: 'Grilled steak with roast potatoes', de: 'Gegrilltes Steak mit Bratkartoffeln' } },
-    { src: 'https://images.pexels.com/photos/33203364/pexels-photo-33203364.jpeg', w: 1200, h: 801, alt: { bs: 'Kaskade bistre rijeke u šumi', en: 'Clear river cascades in the forest', de: 'Klare Flusskaskaden im Wald' } },
+    { src: 'assets/img/cascades.webp', w: 1200, h: 801, alt: { bs: 'Kaskade bistre rijeke u šumi', en: 'Clear river cascades in the forest', de: 'Klare Flusskaskaden im Wald' } },
     { src: 'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae', w: 1200, h: 1600, alt: { bs: 'Postavljeni stolovi među zelenim biljkama', en: 'Set tables among green plants', de: 'Gedeckte Tische zwischen grünen Pflanzen' } },
     { src: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1', w: 1200, h: 1800, alt: { bs: 'Miješano meso s roštilja s prilozima', en: 'Mixed grill platter with sides', de: 'Gemischte Grillplatte mit Beilagen' } },
     { src: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17', w: 1200, h: 900, alt: { bs: 'Prijatelji dijele jela za stolom', en: 'Friends sharing plates at the table', de: 'Freunde teilen sich Gerichte am Tisch' } },
@@ -238,7 +238,7 @@ window.SITE = {
     { src: 'https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab', w: 1200, h: 1200, alt: { bs: 'Svježa salata s paradajzom, krastavcem i sirom', en: 'Fresh salad with tomato, cucumber and cheese', de: 'Frischer Salat mit Tomaten, Gurke und Käse' } },
     { src: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd', w: 1200, h: 1800, alt: { bs: 'Šoljica tople kafe na drvenom stolu', en: 'A cup of hot coffee on a wooden table', de: 'Eine Tasse heißer Kaffee auf einem Holztisch' } },
     { src: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf', w: 1200, h: 800, alt: { bs: 'Nazdravljanje uz toplo večernje svjetlo', en: 'A toast in warm evening light', de: 'Anstoßen im warmen Abendlicht' } },
-    { src: 'https://images.pexels.com/photos/31847854/pexels-photo-31847854.jpeg', w: 1200, h: 1800, alt: { bs: 'Slap okružen bujnim zelenilom', en: 'A waterfall surrounded by lush greenery', de: 'Ein Wasserfall inmitten üppigen Grüns' } },
+    { src: 'assets/img/waterfall.webp', w: 900, h: 1350, alt: { bs: 'Slap okružen bujnim zelenilom', en: 'A waterfall surrounded by lush greenery', de: 'Ein Wasserfall inmitten üppigen Grüns' } },
   ],
 
   rating: { score: 4.9, count: 380, source: 'Google' },
