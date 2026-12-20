@@ -7,16 +7,22 @@
   // Skipping unchanged HTML keeps the server-rendered hero nodes intact (a rewrite would restart LCP).
   const setHTML = (el, html) => { if (el.innerHTML !== html) el.innerHTML = html; };
   const fillSlot = (name, html) => slots(name).forEach((el) => setHTML(el, html));
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
   const SECTIONS = ['story', 'experience', 'menu', 'gallery', 'reviews', 'location'];
   const STORAGE_KEY = 'lang';
+  const waNumber = String(S.contact.whatsapp).replace(/\D/g, '');
 
-  let lang = S.i18n[localStorage.getItem(STORAGE_KEY)] ? localStorage.getItem(STORAGE_KEY) : S.defaultLanguage;
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked: choice lasts for this visit only */ } },
+  };
+  let lang = S.i18n[store.get(STORAGE_KEY)] ? store.get(STORAGE_KEY) : S.defaultLanguage;
+  let currentSection = '';
   let activeTab = S.menu[0].id;
   let firstRender = true;
 
-  const L = (v) => (v && typeof v === 'object' ? v[lang] ?? v[S.defaultLanguage] : v);
+  const L = (v) => (v && typeof v === 'object' ? v[lang] ?? v[S.defaultLanguage] ?? '' : v ?? '');
   const fill = (str, vars = {}) => str.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? { name: S.name, owner: S.owner, city: S.address.city }[k] ?? m);
   const t = (key, vars) => fill(S.i18n[lang][key] ?? S.i18n[S.defaultLanguage][key] ?? key, vars);
   const locale = () => S.locales[lang];
@@ -45,10 +51,13 @@
       .formatToParts(new Date()).map((p) => [p.type, p.value]));
     return { day: parts.weekday.slice(0, 2), min: Number(parts.hour) * 60 + Number(parts.minute) };
   };
-  const isOpenAt = (rule, min) => {
-    if (!rule) return false;
-    const o = toMin(rule.opens), c = toMin(rule.closes);
-    return c > o ? min >= o && min < c : min >= o || min < c;
+  const wraps = (rule) => toMin(rule.closes) <= toMin(rule.opens);
+  const openUntil = (day, min) => {
+    const prev = ruleFor(DAYS[(DAYS.indexOf(day) + 6) % 7]);
+    if (prev && wraps(prev) && min < toMin(prev.closes)) return prev.closes;
+    const rule = ruleFor(day);
+    if (rule && min >= toMin(rule.opens) && (wraps(rule) || min < toMin(rule.closes))) return rule.closes;
+    return null;
   };
   const nextOpening = (day) => {
     for (let i = 0; i < 7; i++) {
@@ -79,8 +88,9 @@
   const status = () => {
     const now = nowInVenue();
     const rule = ruleFor(now.day);
-    const open = isOpenAt(rule, now.min);
-    const time = open ? rule.closes : rule && now.min < toMin(rule.opens) ? rule.opens : nextOpening(DAYS[(DAYS.indexOf(now.day) + 1) % 7]);
+    const closes = openUntil(now.day, now.min);
+    const open = closes !== null;
+    const time = open ? closes : rule && now.min < toMin(rule.opens) ? rule.opens : nextOpening(DAYS[(DAYS.indexOf(now.day) + 1) % 7]);
     return `<span class="status__dot${open ? ' is-open' : ''}" aria-hidden="true"></span>${t(open ? 'status.open' : 'status.closed', { time })}`;
   };
 
@@ -107,7 +117,7 @@
           <div class="dish__head">
             <h3 class="dish__name">${esc(L(d.name))}</h3>
             <span class="dish__line" aria-hidden="true"></span>
-            <span class="dish__price">${price(d.price)}</span>
+            ${d.price == null ? '' : `<span class="dish__price">${price(d.price)}</span>`}
           </div>
           <p class="dish__desc">${esc(L(d.desc))}${d.tag ? ` <span class="dish__tag">${t(`tag.${d.tag}`)}</span>` : ''}</p>
         </li>`).join('')}
@@ -118,7 +128,7 @@
 
   const gallery = () => S.gallery.map((g, i) => `
     <li class="reveal" style="--d:${(i % 3) * 0.08}s">
-      <button class="masonry__item" type="button" data-index="${i}" aria-label="${t('gallery.open')}: ${esc(L(g.alt))}">${img(g, { sizes: '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw', widths: [400, 600, 900] })}</button>
+      <button class="masonry__item" type="button" data-index="${i}" aria-label="${esc(t('gallery.open'))}: ${esc(L(g.alt))}">${img(g, { sizes: '(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw', widths: [400, 600, 900] })}</button>
     </li>`).join('');
 
   const stars = (n, cls = '') => `<span class="stars ${cls}" aria-hidden="true">${'<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>'.repeat(Math.round(n))}</span>`;
@@ -164,7 +174,7 @@
         html += `<option${v === (prev || '19:00') ? ' selected' : ''}>${v}</option>`;
       }
     }
-    select.innerHTML = html;
+    select.innerHTML = html || `<option value="" disabled selected>${esc(t('form.closed'))}</option>`;
   };
 
   const jsonLd = () => {
@@ -174,14 +184,14 @@
       '@type': 'Restaurant',
       name: S.name,
       url: S.url,
-      image: [imgUrl(S.images.hero.src, 1200), ...S.highlights.map((h) => imgUrl(h.image.src, 1200))],
+      image: [S.images.hero, ...S.highlights.map((h) => h.image)].map((im) => new URL(imgUrl(im.src, 1200), document.baseURI).href),
       description: t('meta.description'),
       telephone: S.contact.phone,
       email: S.contact.email,
       priceRange: S.priceRange,
       servesCuisine: S.cuisine,
       acceptsReservations: true,
-      hasMenu: `${S.url}/#menu`,
+      hasMenu: `${S.url.replace(/\/$/, '')}/#menu`,
       address: { '@type': 'PostalAddress', streetAddress: S.address.street, addressLocality: S.address.city, postalCode: S.address.postalCode, addressCountry: S.address.countryCode },
       geo: { '@type': 'GeoCoordinates', latitude: S.geo.lat, longitude: S.geo.lng },
       openingHoursSpecification: S.hours.map((r) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: r.days.map((d) => days[d]), opens: r.opens, closes: r.closes })),
@@ -198,13 +208,11 @@
   const renderOnce = () => {
     for (const [k, v] of Object.entries(S.colors)) root.style.setProperty(`--${k}`, v);
     fillSlot('name', esc(S.name));
-    fillSlot('hero-image', img(S.images.hero, { eager: true, widths: [640, 960, 1280, 1920, 2560] }));
-    fillSlot('map-image', img(S.images.map, { sizes: '(min-width: 1024px) 60vw, 100vw' }));
     const tel = `tel:${S.contact.phone.replace(/[^+\d]/g, '')}`;
     slots('tel').forEach((a) => { a.href = tel; });
     slots('tel-text').forEach((a) => { a.href = tel; a.textContent = S.contact.phone; });
     slots('email').forEach((a) => { a.href = `mailto:${S.contact.email}`; a.textContent = S.contact.email; });
-    slots('whatsapp').forEach((a) => { a.href = `https://wa.me/${S.contact.whatsapp}`; });
+    slots('whatsapp').forEach((a) => { a.href = `https://wa.me/${waNumber}`; });
     slots('viber').forEach((a) => { a.href = `viber://chat?number=${encodeURIComponent(S.contact.viber)}`; });
     slots('directions').forEach((a) => { a.href = `https://www.google.com/maps/dir/?api=1&destination=${S.geo.lat},${S.geo.lng}`; });
     slots('credit').forEach((a) => { a.href = S.credit.url; a.textContent = S.credit.name; });
@@ -221,14 +229,18 @@
     document.title = t('meta.title');
     $('meta[name="description"]').content = t('meta.description');
 
-    $$('[data-i18n]').forEach((el) => { setHTML(el, t(el.dataset.i18n)); });
+    const htmlVars = { name: esc(S.name), owner: esc(S.owner), city: esc(S.address.city) };
+    $$('[data-i18n]').forEach((el) => { setHTML(el, t(el.dataset.i18n, htmlVars)); });
     $$('[data-i18n-attr]').forEach((el) => el.dataset.i18nAttr.split(',').forEach((pair) => {
       const [attr, key] = pair.split(':');
       el.setAttribute(attr, t(key));
     }));
 
+    fillSlot('hero-image', img(S.images.hero, { eager: true, widths: [640, 960, 1280, 1920, 2560] }));
+    fillSlot('map-image', img(S.images.map, { sizes: '(min-width: 1024px) 60vw, 100vw' }));
     fillSlot('lang', langButtons());
     fillSlot('nav-links', navLinks());
+    markNav();
     fillSlot('status', status());
     fillSlot('story-images', storyImages());
     fillSlot('stats', stats());
@@ -283,8 +295,13 @@
 
   const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
-    $$('.nav__links a').forEach((a) => a.toggleAttribute('aria-current', a.hash === `#${e.target.id}`));
+    currentSection = e.target.id;
+    markNav();
   }), { rootMargin: '-45% 0px -50% 0px' });
+
+  function markNav() {
+    $$('.nav__links a').forEach((a) => (a.hash === `#${currentSection}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }
 
   /* Mobile drawer */
   const drawer = $('#drawer');
@@ -301,7 +318,7 @@
     if (!btn || btn.dataset.lang === lang) return;
     const group = slots('lang').indexOf(btn.parentElement);
     lang = btn.dataset.lang;
-    localStorage.setItem(STORAGE_KEY, lang);
+    store.set(STORAGE_KEY, lang);
     render();
     $(`[data-lang="${lang}"]`, slots('lang')[group]).focus();
   });
@@ -327,6 +344,7 @@
   tabs.addEventListener('keydown', (e) => {
     const ids = S.menu.map((c) => c.id);
     const i = ids.indexOf(activeTab);
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ids.length - 1 }[e.key];
     if (next === undefined) return;
     e.preventDefault();
@@ -387,12 +405,12 @@
     const date = new Date(`${f.date}T12:00`).toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     let msg = t('form.message', { guest: f.name.trim(), phone: f.phone.trim(), date, time: f.time, guests: f.guests });
     if (f.note.trim()) msg += `\n${t('form.messageNote', { note: f.note.trim() })}`;
-    window.open(`https://wa.me/${S.contact.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   });
 
   renderOnce();
   render();
   onScroll();
   SECTIONS.forEach((id) => spy.observe(document.getElementById(id)));
-  setInterval(() => fillSlot('status', status()), 60000);
+  setInterval(() => { fillSlot('status', status()); fillSlot('hours', hours()); }, 60000);
 })();

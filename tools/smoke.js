@@ -109,6 +109,21 @@ async function scrollThrough(page) {
     await page.close();
   }
 
+  // Opening status with late weekend hours: Sunday's 12:00–02:00 must keep Monday 01:30 open.
+  const lateHours = "\nSITE.hours = [{ days: ['Mo','Tu','We','Th','Fr'], opens: '08:00', closes: '23:00' }, { days: ['Sa','Su'], opens: '12:00', closes: '02:00' }];";
+  for (const [utc, expected] of [['2026-12-21T00:30:00Z', '02:00'], ['2026-12-21T02:00:00Z', '08:00'], ['2026-12-21T21:30:00Z', '23:00']]) {
+    const page = await browser.newPage();
+    await page.route('**/content.js', async (route) => {
+      const res = await route.fetch();
+      await route.fulfill({ response: res, body: (await res.text()) + lateHours });
+    });
+    await page.clock.setFixedTime(new Date(utc));
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    const text = await page.textContent('[data-slot="status"]');
+    check(text.includes(expected), `opening status at ${utc}: "${text}" mentions ${expected}`);
+    await page.close();
+  }
+
   await browser.close();
   server.close();
   console.log(failures.length ? `\n${failures.length} check(s) failed` : '\nAll checks passed');

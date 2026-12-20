@@ -30,6 +30,8 @@ All of this is in `content.js`:
 | Every other text (BS / EN / DE) | `i18n` |
 | Your credit in the footer | `credit` |
 
+Keep the structure of the existing entries. Only these fields are optional: a dish's `tag` and `price`, an image's `variants`, and the `desc` text. Category `id`s must be simple slugs like `grill`. Closed days are allowed: leave them out of every `hours` row. A closing time after midnight (`'02:00'`) works too.
+
 ### Photos
 
 Each photo is `{ src, w, h, alt: { bs, en, de } }`.
