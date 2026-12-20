@@ -40,7 +40,7 @@ Each photo is `{ src, w, h, alt: { bs, en, de } }`.
 
 ### Fonts
 
-Headings use Instrument Serif and body text uses Manrope (Google Fonts). To change them, update the Google Fonts `<link>` in `index.html` and `--serif` / `--sans` at the top of `styles.css`.
+Headings use Instrument Serif and body text uses Manrope. Both are open-source Google Fonts, self-hosted in `assets/fonts/` for speed and privacy (Latin plus Latin Extended, so č ć š ž đ and ä ö ü ß are covered). To change a font, download its `.woff2` files (for example from google-webfonts-helper), replace the `@font-face` rules at the top of `styles.css`, update `--serif` / `--sans`, and update the two `preload` links in `index.html`.
 
 ### Link previews (one manual step)
 
